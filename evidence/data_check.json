@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "train": [
+      345,
+      348,
+      341
+    ],
+    "val": [
+      44,
+      45,
+      44
+    ],
+    "test": [
+      43,
+      43,
+      42
+    ]
+  },
+  "images": {
+    "500x500 RGB": 1295
+  },
+  "unique_sha256": 1295,
+  "split_sha256": {
+    "train": "9e8c55c4513a1eeb2e29a38d60916cb5dd27c35374294ffdb6c6db335e3532eb",
+    "val": "6e91d3a8d0a7e3bd7f7235690323caf7c980e6d8469902c7975cde6a2c88277f",
+    "test": "2e95ae8ec6d5375db1fd220d381579c709ced8aba4f44f7c60d8a9586d4ad160"
+  },
+  "verified_runs": 45,
+  "test_predictions": 5760
+}

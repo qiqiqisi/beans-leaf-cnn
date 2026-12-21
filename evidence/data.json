@@ -1,0 +1,69 @@
+{
+  "classes": [
+    "angular_leaf_spot",
+    "bean_rust",
+    "healthy"
+  ],
+  "counts": {
+    "train": [
+      345,
+      348,
+      341
+    ],
+    "val": [
+      44,
+      45,
+      44
+    ],
+    "test": [
+      43,
+      43,
+      42
+    ]
+  },
+  "batch_shapes": {
+    "train": [
+      [
+        32,
+        3,
+        128,
+        128
+      ],
+      [
+        32
+      ]
+    ],
+    "val": [
+      [
+        32,
+        3,
+        128,
+        128
+      ],
+      [
+        32
+      ]
+    ],
+    "test": [
+      [
+        32,
+        3,
+        128,
+        128
+      ],
+      [
+        32
+      ]
+    ]
+  },
+  "class_to_idx": {
+    "angular_leaf_spot": 0,
+    "bean_rust": 1,
+    "healthy": 2
+  },
+  "train_class_counts": [
+    345,
+    348,
+    341
+  ]
+}

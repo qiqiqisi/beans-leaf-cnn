@@ -132,3 +132,37 @@ class Checks(unittest.TestCase):
         output = Path(self.temp.name) / "empty.png"
         plot_prediction_examples([], CLASSES, output)
         self.assertTrue(output.is_file())
+
+    def test_paired_changes(self):
+        from compare import paired
+        before = {"a": (0, 2), "b": (1, 1), "c": (2, 2)}
+        after = {"a": (0, 0), "b": (1, 2), "c": (2, 2)}
+        diff = paired(before, after)
+        self.assertEqual((diff["fixed"], diff["lost"], diff["net"]), (1, 1, 0))
+        self.assertEqual((diff["net_spot"], diff["net_rust"]), (1, -1))
+        with self.assertRaises(ValueError):
+            paired(before, {"different": (0, 1)})
+
+    def test_validation_selection(self):
+        from unittest.mock import patch
+        from train import fit
+        net = torch.nn.Linear(1, 1)
+        optimizer = torch.optim.Adam(net.parameters())
+        sequence = iter([(0.5, 1.0), (0.8, 0.6), (0.8, 0.3), (0.6, 0.2), (0.8, 0.5)])
+
+        def update(*args):
+            with torch.no_grad():
+                net.weight.add_(1.0)
+            return dict(accuracy=.9, loss=.2)
+
+        def validate(*args):
+            acc, loss = next(sequence)
+            return dict(accuracy=acc, loss=loss)
+
+        initial = net.weight.item()
+        with patch("train.train_one_epoch", side_effect=update), patch(
+                "train.evaluate", side_effect=validate), patch("builtins.print"):
+            result = fit(net, None, None, None, optimizer, None, replace(self.base, epochs=5),
+                         torch.device("cpu"))
+        self.assertEqual(result["best_epoch"], 3)
+        self.assertAlmostEqual(result["model"].weight.item(), initial + 3, places=5)
