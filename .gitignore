@@ -9,3 +9,7 @@ datasets/*
 *.pt
 *.pth
 *.log
+
+# Original handouts stay local.
+STARTER.md
+ASSIGNMENT.md
